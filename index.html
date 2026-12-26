@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123459"><title>Barkodlu Fiyat Denetim Modülü</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18283c;background:#edf2f7;font-size:15px;font-synthesis:none;--navy:#123459;--blue:#1762b1;--line:#dce5ee;--muted:#586b80;--bg:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #83bdf6;outline-offset:2px}button:disabled,select:disabled{cursor:not-allowed;opacity:.66}h1,h2,h3,p{margin:0}header{background:var(--navy);color:white}.top-inner{max-width:1200px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#2d6599;font-size:30px;flex:none}.brand h1{font-size:19px;line-height:1.28;font-weight:720}.brand p{font-size:13px;color:#c5dbf0;margin-top:3px}.version{font-size:12px;color:#e3effa;background:#ffffff18;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.workspace{max-width:1200px;margin:auto;padding:26px 24px 18px}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.intro h2{font-size:27px;letter-spacing:-.6px;margin-bottom:4px}.intro p{color:var(--muted);font-size:14px}.demo-pill{white-space:nowrap;background:#dcebf8;color:#1d568b;font-size:12px;font-weight:650;padding:7px 11px;border-radius:20px}.notice{background:#e5effb;color:#184c80;border:1px solid #ccdef3;border-radius:10px;padding:11px 14px;display:flex;gap:9px;font-size:13px;line-height:1.45;margin-bottom:18px}.notice span{font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:18px;align-items:start}form,.side{display:grid;gap:14px;min-width:0}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 3px 10px #193c6310}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.section-title h3{font-size:16px;font-weight:750}.section-title>span{font-size:12px;color:var(--muted);text-align:right}.fields{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;color:#34495e;font-weight:650;font-size:13px;min-width:0;margin-bottom:4px}input,select{width:100%;min-width:0;margin-top:7px;padding:10px 11px;border:1px solid #c9d5e1;border-radius:8px;background:white;color:#172d45;font-size:16px;height:43px}input::placeholder{color:#8391a0}select{padding-right:5px}.inline-field{display:flex;align-items:flex-end;gap:8px}.inline-field input{flex:1}.primary,.secondary,.scanner{border-radius:8px;min-height:43px;font-weight:700;padding:9px 15px}.primary{border:1px solid var(--blue);color:white;background:var(--blue)}.primary:hover{background:#124f92}.secondary{background:#f1f6fb;color:#1d5489;border:1px solid #cfdceb}.scanner{margin-top:11px;width:100%;border:1px dashed #8ab1d8;background:#f1f7fe;display:flex;justify-content:center;align-items:center;gap:10px;color:#1b5a98}.scanner small{font-size:10px;background:#dcebf9;padding:3px 6px;border-radius:5px}.scan-icon{display:flex;gap:3px;height:18px;padding:1px 4px}.scan-icon i{width:2px;background:#1b5a98}.scan-icon i:nth-child(2n){width:4px}.field-hint{font-size:12px;color:var(--muted);line-height:1.4;margin-top:7px}.product-card{border:1px solid #d9e3ed;border-radius:10px;margin-top:13px;display:flex;align-items:center;gap:12px;background:#f7f9fc;padding:13px;min-height:82px}.product-icon{background:#e4ecf5;border-radius:8px;width:43px;height:43px;display:grid;place-items:center;color:#54799d;font-size:24px;flex:none}.product-card strong{font-size:15px;display:block;margin:4px 0}.muted{color:var(--muted);font-size:12px}.product-card p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.money{position:relative}.money input{padding-right:36px}.money span{position:absolute;right:13px;top:17px;color:#60758b}.required{color:#b43535}.discount{margin-top:11px;padding:12px;background:var(--bg);border-radius:9px;border:1px solid var(--line)}.check{display:flex;align-items:center;gap:9px;margin:0;cursor:pointer}.check input{width:20px;height:20px;margin:0;accent-color:var(--blue)}#discountFields{margin-top:12px}.message{font-size:13px;line-height:1.4;margin-top:8px;min-height:0}.error{color:#a42131}.success{color:#167449}.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:14px}.total{border:1px solid #d8e6f5;border-radius:10px;background:#edf5fd;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:5px;color:#244e77;font-size:13px}.total strong{font-size:32px;color:#115b9d;line-height:1}dl{margin:14px 0 0}dl>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e7edf4;font-size:13px}dl>div:last-child{border:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere}.section-title .status-dot{color:#34a075}.empty{padding:17px 0;color:var(--muted);font-size:13px;text-align:center}.record{display:flex;justify-content:space-between;gap:7px;border-bottom:1px solid var(--line);padding:11px 0;font-size:13px}.record strong{display:block}.record span{color:var(--muted);font-size:11px}.record b{color:#21537e;white-space:nowrap}footer{max-width:1200px;margin:0 auto;padding:12px 24px 24px;color:#64758a;display:flex;justify-content:space-between;gap:8px;font-size:12px}dialog{width:min(92vw,420px);border:1px solid var(--line);border-radius:13px;padding:20px;color:#18283c;box-shadow:0 8px 35px #18283c44}dialog::backdrop{background:#10273d88}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.close{border:0;background:#edf2f7;color:#34495e;border-radius:8px;font-size:24px;min-width:35px}.dialog-head+p{font-size:14px;color:var(--muted);line-height:1.4;margin-bottom:14px}#demoOptions{display:grid;gap:8px}#demoOptions button{text-align:left}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.top-inner{padding:13px 14px}.brand h1{font-size:15px}.brand p{font-size:12px}.brand-icon{width:37px;height:37px;font-size:24px}.workspace{padding:17px 12px 10px}.intro h2{font-size:23px}.intro p{font-size:13px}.demo-pill{font-size:10px;padding:6px 8px}.notice{font-size:12px;padding:9px 10px}.panel{padding:14px;border-radius:11px}.section-title{margin-bottom:11px}.context-fields{grid-template-columns:1fr 1fr;gap:8px}.context-fields label:last-child{grid-column:1/-1}.fields.two{grid-template-columns:1fr 1fr;gap:9px}.fields.two label{font-size:12px}.side{grid-template-columns:1fr}.actions{gap:6px}.actions button{padding:10px 7px;font-size:12px}.actions .primary{flex:1}.actions .secondary{flex:none}.version{padding:5px 7px}.intro{gap:6px}.side .panel{padding:13px}footer{display:block;padding:12px}footer span{display:block;margin-bottom:3px}}
+@media(max-width:340px){.fields.two{grid-template-columns:1fr}.intro{flex-wrap:wrap}.context-fields{grid-template-columns:1fr}.context-fields label:last-child{grid-column:auto}.brand h1{font-size:14px}}
+
+</style>
+
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><div class="brand"><div class="brand-icon" aria-hidden="true">▥</div><div><h1>Barkodlu Fiyat Denetim Modülü</h1><p>Personel denetim ekranı</p></div></div><span class="version">v0.1</span></div></header>
+<main class="workspace">
+ <div class="intro"><div><h2>Fiyat kaydı</h2><p>Firma ve ürünü seçin, etiket fiyatını kontrol ederek kaydedin.</p></div><span class="demo-pill">Temsili veriler</span></div>
+ <div class="notice"><span aria-hidden="true">ⓘ</span><p>Deneme sürümü: kamera, OCR ve merkezi kayıt henüz etkin değil. Kayıtlar yalnız bu oturumda tutulur.</p></div>
+ <div class="layout">
+ <form id="inspection" novalidate>
+  <section class="panel context"><div class="section-title"><h3>Denetim bilgileri</h3><span id="auditDate"></span></div>
+   <div class="fields context-fields">
+    <label>Firma<select id="firm" required><option value="">Firma seçin</option><option>Örnek Market A</option><option>Örnek Market B</option></select></label>
+    <label>İlçe<select id="district" required><option value="">İlçe seçin</option><option>Kadıköy</option><option>Üsküdar</option><option>Şişli</option></select></label>
+    <label>Şube<select id="branch" required disabled><option value="">Önce firma ve ilçe seçin</option></select></label>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="section-title"><h3>Ürün bilgileri</h3><span class="muted" id="productState">Ürün seçilmedi</span></div>
+   <label for="barcode">Barkod</label>
+   <div class="inline-field"><input id="barcode" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Barkod numarasını girin"><button type="button" class="secondary" id="lookup">Sorgula</button></div>
+   <button class="scanner" type="button" id="scan"><span class="scan-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Barkod okut <small>Demo</small></button>
+   <p class="field-hint" id="lookupMessage" aria-live="polite">Demo barkod: 0000000000017</p>
+   <div class="product-card" id="productCard"><div class="product-icon" aria-hidden="true">▣</div><div><span class="muted">Ürün kartı</span><strong id="productName">Henüz ürün seçilmedi</strong><p id="productDetail">Barkod sorgulandığında ürün bilgileri burada görünür.</p></div></div>
+  </section>
+  <section class="panel">
+   <div class="section-title"><h3>Etiket bilgileri</h3><span class="muted">TL</span></div>
+   <div class="fields two">
+    <label>Güncel satış fiyatı <span class="required">*</span><div class="money"><input id="price" inputmode="decimal" placeholder="0,00" autocomplete="off"><span>₺</span></div></label>
+    <label>Fiyat değişim tarihi<input id="changeDate" type="date"></label>
+   </div>
+   <div class="discount"><label class="check"><input type="checkbox" id="discount"> <span>İndirim var</span></label><div id="discountFields" hidden><label>İndirim öncesi fiyat<div class="money"><input id="oldPrice" inputmode="decimal" placeholder="0,00"><span>₺</span></div></label><p id="discountRate" class="field-hint"></p></div></div>
+   <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+   <div class="actions"><button type="button" id="clear" class="secondary">Ürünü temizle</button><button type="submit" class="primary" id="save">Kaydet ve sonraki ürün</button></div>
+  </section>
+ </form>
+ <aside class="side">
+  <section class="panel summary"><div class="section-title"><h3>Denetim özeti</h3><span class="status-dot">●</span></div><div class="total"><span>Bu oturumdaki kayıt</span><strong id="count">0</strong></div><dl><div><dt>Firma</dt><dd id="summaryFirm">—</dd></div><div><dt>İlçe</dt><dd id="summaryDistrict">—</dd></div><div><dt>Şube</dt><dd id="summaryBranch">—</dd></div></dl></section>
+  <section class="panel session"><div class="section-title"><h3>Son kayıtlar</h3></div><div id="records"><p class="empty">Henüz kayıt yok.</p></div><p class="field-hint">Sayfa yenilenirse demo kayıtları silinir.</p></section>
+ </aside>
+ </div>
+</main>
+<footer><span>Barkodlu Fiyat Denetim Modülü</span><span>v0.1 · 26.12.2026 · Prototip</span></footer>
+<dialog id="demoDialog"><div class="dialog-head"><h3>Temsili barkod seç</h3><button type="button" class="close" id="closeDialog" aria-label="Kapat">×</button></div><p>Gerçek kamera okuma özelliği sonraki aşamada eklenecek.</p><div id="demoOptions"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const catalog=[
+ {barcode:'0000000000017',name:'Örnek Süt',brand:'Demo Marka',amount:'1 L'},
+ {barcode:'0000000000024',name:'Örnek Pirinç',brand:'Demo Marka',amount:'1 kg'},
+ {barcode:'0000000000031',name:'Örnek Makarna',brand:'Demo Marka',amount:'500 g'}
+];
+let current=null;
+const records=[];
+const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n);
+function localDate(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;}
+$('auditDate').textContent=new Intl.DateTimeFormat('tr-TR').format(new Date());$('changeDate').max=localDate();
+function parsePrice(value){const s=value.trim();if(!/^(?:\d+(?:[.,]\d{1,2})?|\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?)$/.test(s))return null;const n=Number(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s.replace(/\.(?=\d{3}(?:\.|$))/g,''));return Number.isFinite(n)&&n>0&&n<=9999999.99?Math.round(n*100)/100:null;}
+function status(text,kind='error'){$('formMessage').textContent=text;$('formMessage').className='message '+kind;}
+function contextChanged(){const f=$('firm').value,d=$('district').value;const branch=$('branch');branch.replaceChildren(new Option(f&&d?'Şube seçin':'Önce firma ve ilçe seçin',''));branch.disabled=!(f&&d);if(f&&d){for(const suffix of ['Merkez Şubesi','2. Şube'])branch.add(new Option(d+' '+suffix));}updateSummary();}
+function updateSummary(){for(const [output,input] of [['summaryFirm','firm'],['summaryDistrict','district'],['summaryBranch','branch']])$(output).textContent=$(input).value||'—';}
+function showProduct(product){current=product;$('productState').textContent=product?'Temsili eşleşme':'Ürün seçilmedi';$('productName').textContent=product?.name||'Henüz ürün seçilmedi';$('productDetail').textContent=product?`${product.brand} · ${product.amount} · ${product.barcode}`:'Barkod sorgulandığında ürün bilgileri burada görünür.';}
+function lookup(){const code=$('barcode').value.trim();const found=catalog.find(p=>p.barcode===code);showProduct(found||null);$('lookupMessage').textContent=found?'Temsili katalogda ürün bulundu.':code?'Ürün katalogda bulunamadı.':'Barkod numarasını girin.';$('lookupMessage').className='field-hint '+(found?'success':'error');return found;}
+function resetProduct(){for(const id of ['barcode','price','changeDate','oldPrice'])$(id).value='';$('discount').checked=false;$('discountFields').hidden=true;$('discountRate').textContent='';showProduct(null);$('lookupMessage').textContent='Demo barkod: 0000000000017';$('lookupMessage').className='field-hint';status('','');}
+function discountUpdate(){$('discountFields').hidden=!$('discount').checked;if(!$('discount').checked){$('oldPrice').value='';$('discountRate').textContent='';return;}const p=parsePrice($('price').value),old=parsePrice($('oldPrice').value);$('discountRate').textContent=p&&old&&old>p?'İndirim oranı: %'+((old-p)/old*100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';}
+function renderRecords(){$('count').textContent=records.length;const container=$('records');container.replaceChildren();for(const rec of records.slice(-5).reverse()){const row=document.createElement('div');row.className='record';const left=document.createElement('div'),name=document.createElement('strong'),sub=document.createElement('span'),price=document.createElement('b');name.textContent=rec.product.name;sub.textContent=rec.branch;price.textContent=money(rec.price);left.append(name,sub);row.append(left,price);container.append(row);}}
+$('firm').addEventListener('change',contextChanged);$('district').addEventListener('change',contextChanged);$('branch').addEventListener('change',updateSummary);
+$('barcode').addEventListener('input',()=>{showProduct(null);$('lookupMessage').textContent='Barkodu sorgulayın.';$('lookupMessage').className='field-hint';});$('lookup').addEventListener('click',lookup);
+$('barcode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookup();}});
+$('scan').addEventListener('click',()=>$('demoDialog').showModal());$('closeDialog').addEventListener('click',()=>$('demoDialog').close());
+for(const p of catalog){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=p.name+' · '+p.amount+' · '+p.barcode;b.addEventListener('click',()=>{$('barcode').value=p.barcode;lookup();$('demoDialog').close();});$('demoOptions').append(b);}
+for(const id of ['price','oldPrice'])$(id).addEventListener('input',discountUpdate);$('discount').addEventListener('change',discountUpdate);$('clear').addEventListener('click',resetProduct);
+$('inspection').addEventListener('submit',e=>{e.preventDefault();if(!$('firm').value||!$('district').value||!$('branch').value){status('Firma, ilçe ve şube seçilmelidir.');return;}if(!current||current.barcode!==$('barcode').value.trim()){status('Önce geçerli bir temsili ürün sorgulayın.');return;}const price=parsePrice($('price').value);if(price===null){status('Sıfırdan büyük, geçerli bir satış fiyatı girin.');return;}const date=$('changeDate').value;if($('changeDate').validity.badInput||date>localDate()){status('Fiyat değişim tarihi geçersiz veya gelecekte.');return;}const old=$('discount').checked?parsePrice($('oldPrice').value):null;if($('discount').checked&&(!old||old<=price)){status('İndirim öncesi fiyat güncel fiyattan büyük olmalıdır.');return;}records.push({firm:$('firm').value,district:$('district').value,branch:$('branch').value,product:current,price,changeDate:date||null,oldPrice:old});renderRecords();resetProduct();status('Temsili kayıt bu oturuma eklendi. Sonraki ürüne geçebilirsiniz.','success');});
+
+</script>
+</body></html>
